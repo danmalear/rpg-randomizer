@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'a1476e592248b85ac41fd73d09a26462eaba234d8ea952674e812f5606ec37e0'>;
+  StorageHashBase<'fbeeb9ecfcbf612fab4abca34d88f4607ed68e9716800effd24876be84a856a7'>;
 export type ExecutionHash =
-  ExecutionHashBase<'fad4d4b787166e9d9a1cba66854945a5eb9d25816d85fd9e336feb5f0f70326e'>;
+  ExecutionHashBase<'43bd512d8b2b9abf9ce87f2aed641219c7979feee9d213fb57825363a087811b'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -240,6 +240,12 @@ export type FieldOutputTypes = {
       readonly Name: CodecTypes['pg/text@1']['output'];
       readonly UpdatedUtc: CodecTypes['pg/timestamptz-string@1']['output'];
     };
+    readonly File: {
+      readonly CreatedUtc: CodecTypes['pg/timestamp-string@1']['output'];
+      readonly FileId: CodecTypes['pg/uuid@1']['output'];
+      readonly FileName: CodecTypes['pg/text@1']['output'];
+      readonly UpdatedUtc: CodecTypes['pg/timestamptz-string@1']['output'];
+    };
   };
 };
 export type FieldInputTypes = {
@@ -248,6 +254,12 @@ export type FieldInputTypes = {
       readonly CampaignId: CodecTypes['pg/uuid@1']['input'];
       readonly CreatedUtc: CodecTypes['pg/timestamp-string@1']['input'];
       readonly Name: CodecTypes['pg/text@1']['input'];
+      readonly UpdatedUtc: CodecTypes['pg/timestamptz-string@1']['input'];
+    };
+    readonly File: {
+      readonly CreatedUtc: CodecTypes['pg/timestamp-string@1']['input'];
+      readonly FileId: CodecTypes['pg/uuid@1']['input'];
+      readonly FileName: CodecTypes['pg/text@1']['input'];
       readonly UpdatedUtc: CodecTypes['pg/timestamptz-string@1']['input'];
     };
   };
@@ -260,6 +272,12 @@ export type StorageColumnTypes = {
       readonly Name: CodecTypes['pg/text@1']['output'];
       readonly UpdatedUtc: CodecTypes['pg/timestamptz-string@1']['output'];
     };
+    readonly File: {
+      readonly CreatedUtc: CodecTypes['pg/timestamp-string@1']['output'];
+      readonly FileId: CodecTypes['pg/uuid@1']['output'];
+      readonly FileName: CodecTypes['pg/text@1']['output'];
+      readonly UpdatedUtc: CodecTypes['pg/timestamptz-string@1']['output'];
+    };
   };
 };
 export type StorageColumnInputTypes = {
@@ -268,6 +286,12 @@ export type StorageColumnInputTypes = {
       readonly CampaignId: CodecTypes['pg/uuid@1']['input'];
       readonly CreatedUtc: CodecTypes['pg/timestamp-string@1']['input'];
       readonly Name: CodecTypes['pg/text@1']['input'];
+      readonly UpdatedUtc: CodecTypes['pg/timestamptz-string@1']['input'];
+    };
+    readonly File: {
+      readonly CreatedUtc: CodecTypes['pg/timestamp-string@1']['input'];
+      readonly FileId: CodecTypes['pg/uuid@1']['input'];
+      readonly FileName: CodecTypes['pg/text@1']['input'];
       readonly UpdatedUtc: CodecTypes['pg/timestamptz-string@1']['input'];
     };
   };
@@ -281,11 +305,19 @@ export namespace Models {
     UpdatedUtc: CodecTypes['pg/timestamptz-string@1']['output'];
     readonly [RelationKeys]?: never;
   };
+  export type public_File = {
+    CreatedUtc: CodecTypes['pg/timestamp-string@1']['output'];
+    FileId: CodecTypes['pg/uuid@1']['output'];
+    FileName: CodecTypes['pg/text@1']['output'];
+    UpdatedUtc: CodecTypes['pg/timestamptz-string@1']['output'];
+    readonly [RelationKeys]?: never;
+  };
 }
 
 export declare const models: {
   public: {
     Campaign: Models.public_Campaign;
+    File: Models.public_File;
   };
 };
 
@@ -339,6 +371,38 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
+            readonly File: {
+              columns: {
+                readonly CreatedUtc: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly FileId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly FileName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly UpdatedUtc: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['FileId'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
           };
         };
       };
@@ -351,6 +415,7 @@ type ContractBase = Omit<
   readonly targetFamily: 'sql';
   readonly roots: {
     readonly Campaign: { readonly namespace: 'public' & NamespaceId; readonly model: 'Campaign' };
+    readonly File: { readonly namespace: 'public' & NamespaceId; readonly model: 'File' };
   };
   readonly domain: {
     readonly namespaces: {
@@ -389,6 +454,43 @@ type ContractBase = Omit<
                 readonly CampaignId: { readonly column: 'CampaignId' };
                 readonly CreatedUtc: { readonly column: 'CreatedUtc' };
                 readonly Name: { readonly column: 'Name' };
+                readonly UpdatedUtc: { readonly column: 'UpdatedUtc' };
+              };
+            };
+          };
+          readonly File: {
+            readonly fields: {
+              readonly CreatedUtc: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-string@1';
+                };
+              };
+              readonly FileId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly FileName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly UpdatedUtc: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'File';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly CreatedUtc: { readonly column: 'CreatedUtc' };
+                readonly FileId: { readonly column: 'FileId' };
+                readonly FileName: { readonly column: 'FileName' };
                 readonly UpdatedUtc: { readonly column: 'UpdatedUtc' };
               };
             };
@@ -434,6 +536,15 @@ type ContractBase = Omit<
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'Campaign';
+            readonly field: 'UpdatedUtc';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'File';
             readonly field: 'UpdatedUtc';
             readonly namespace: 'public';
           };

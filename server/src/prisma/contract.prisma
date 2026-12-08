@@ -5,3 +5,10 @@ model Campaign {
   CreatedUtc TimestampString
   UpdatedUtc temporal.updatedAtString()
 }
+
+model File {
+  FileId     Uuid                       @id
+  FileName   String
+  CreatedUtc TimestampString
+  UpdatedUtc temporal.updatedAtString()
+}

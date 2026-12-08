@@ -7,6 +7,10 @@
     "Campaign": {
       "model": "Campaign",
       "namespace": "public"
+    },
+    "File": {
+      "model": "File",
+      "namespace": "public"
     }
   },
   "domain": {
@@ -63,6 +67,57 @@
               "namespaceId": "public",
               "table": "Campaign"
             }
+          },
+          "File": {
+            "fields": {
+              "CreatedUtc": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "FileId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "FileName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "UpdatedUtc": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "CreatedUtc": {
+                  "column": "CreatedUtc"
+                },
+                "FileId": {
+                  "column": "FileId"
+                },
+                "FileName": {
+                  "column": "FileName"
+                },
+                "UpdatedUtc": {
+                  "column": "UpdatedUtc"
+                }
+              },
+              "namespaceId": "public",
+              "table": "File"
+            }
           }
         }
       }
@@ -104,6 +159,38 @@
                 ]
               },
               "uniques": []
+            },
+            "File": {
+              "columns": {
+                "CreatedUtc": {
+                  "codecId": "pg/timestamp-string@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false
+                },
+                "FileId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "FileName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "UpdatedUtc": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "FileId"
+                ]
+              },
+              "uniques": []
             }
           }
         },
@@ -111,10 +198,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "a1476e592248b85ac41fd73d09a26462eaba234d8ea952674e812f5606ec37e0"
+    "storageHash": "fbeeb9ecfcbf612fab4abca34d88f4607ed68e9716800effd24876be84a856a7"
   },
   "execution": {
-    "executionHash": "fad4d4b787166e9d9a1cba66854945a5eb9d25816d85fd9e336feb5f0f70326e",
+    "executionHash": "43bd512d8b2b9abf9ce87f2aed641219c7979feee9d213fb57825363a087811b",
     "mutations": {
       "defaults": [
         {
@@ -128,6 +215,21 @@
           },
           "ref": {
             "entry": "Campaign",
+            "field": "UpdatedUtc",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "File",
             "field": "UpdatedUtc",
             "namespace": "public"
           }
