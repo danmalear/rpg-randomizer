@@ -7,6 +7,7 @@ import { CampaignRouter } from '#campaign/campaign-router.ts';
 import { CommandBus, type ICommandBus } from '#command/command-bus.ts';
 import type { ICommandHandler } from '#command/command-handler.ts';
 import { CommandRouter, type ICommandRouter } from '#command/command-router.ts';
+import { FileRepository, type IFileRepository } from '#file/file-repository.ts';
 import type { MessageResponse } from '#shared/dtos.ts';
 import { getMessage } from '#shared/error.ts';
 import type { BaseObjectRouterOpts } from '#shared/object-router.ts';
@@ -23,13 +24,16 @@ import { createServer } from 'http';
 
 interface Repositories {
 	campaign: ICampaignRepository;
+	file: IFileRepository;
 }
 
 function initRepos(): Repositories {
 	const campaign = new CampaignRepository();
+	const file = new FileRepository();
 
 	return {
 		campaign,
+		file,
 	};
 }
 
