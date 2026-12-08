@@ -7,8 +7,7 @@ model Campaign {
 }
 
 model File {
-  FileId     Uuid                       @id
+  FileId     Uuid            @id
   FileName   String
   CreatedUtc TimestampString
-  UpdatedUtc temporal.updatedAtString()
 }

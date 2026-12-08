@@ -1,0 +1,44 @@
+[
+  {
+    "id": "dropColumn.File.UpdatedUtc",
+    "label": "Drop column \"UpdatedUtc\" from \"File\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "UpdatedUtc",
+        "table": "File"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"UpdatedUtc\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "File",
+          "UpdatedUtc"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"UpdatedUtc\"",
+        "sql": "ALTER TABLE \"public\".\"File\" DROP COLUMN \"UpdatedUtc\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"UpdatedUtc\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "File",
+          "UpdatedUtc"
+        ]
+      }
+    ]
+  }
+]
