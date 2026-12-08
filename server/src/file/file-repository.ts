@@ -1,7 +1,7 @@
 import { db } from '#db';
 import type { Models } from '#prisma';
 import { Repository, type IRepository } from '#shared/repository.ts';
-import type { Scalars } from '@prisma/orm-postgres/contract-types';
+import type { Scalars } from '@prisma/orm-postgres/components';
 import type { UUID } from 'crypto';
 
 export type FileRaw = Scalars<Models.public_File>;
