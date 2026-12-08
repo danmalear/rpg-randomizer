@@ -16,6 +16,7 @@
 		"#campaign/*": "./src/campaign/*",
 		"#command/*": "./src/command/*",
 		"#db": "./src/prisma/db.ts",
+		"#file/*": "./src/file/*",
 		"#prisma": "./src/prisma/contract.d.ts",
 		"#shared/*": "./src/shared/*"
 	},
