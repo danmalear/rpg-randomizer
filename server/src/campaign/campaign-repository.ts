@@ -6,7 +6,15 @@ import type { UUID } from 'crypto';
 
 export type CampaignRaw = Scalars<Models.public_Campaign>;
 
-export type ICampaignRepository = IRepository<CampaignRaw>;
+export type CampaignMin = CampaignRaw;
+
+export type CampaignFull = CampaignMin;
+
+export type ICampaignRepository = IRepository<
+	CampaignRaw,
+	CampaignMin,
+	CampaignFull
+>;
 
 export class CampaignRepository
 	extends Repository<CampaignRaw>
